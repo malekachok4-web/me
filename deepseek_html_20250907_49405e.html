@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Хрюкатель 3000</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #ffc0cb, #ffb6c1);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .container {
+            max-width: 800px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        h1 {
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .image-container {
+            position: relative;
+            margin: 20px auto;
+            max-width: 600px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        #bgImage {
+            width: 100%;
+            display: block;
+            border-radius: 15px;
+        }
+        
+        #pigNose {
+            position: absolute;
+            z-index: 2;
+            cursor: pointer;
+            width: 70px;
+            height: 70px;
+            background-color: rgba(255, 105, 180, 0.5);
+            border: 3px dashed rgba(199, 21, 133, 0.8);
+            border-radius: 50%;
+            top: 58%; 
+            left: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #c71585;
+            font-weight: bold;
+        }
+        
+        #pigNose:hover {
+            background-color: rgba(255, 105, 180, 0.7);
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+        
+        #pigNose:active {
+            transform: translate(-50%, -50%) scale(0.9);
+            background-color: rgba(255, 20, 147, 0.8);
+        }
+        
+        .controls {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        
+        button {
+            background: #ff4081;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        button:hover {
+            background: #d81b60;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+        
+        button:active {
+            transform: translateY(1px);
+        }
+        
+        #status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 10px;
+            background: #f8bbd0;
+            color: #880e4f;
+            font-weight: bold;
+        }
+        
+        .instructions {
+            margin-top: 20px;
+            background: #fce4ec;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: left;
+        }
+        
+        .instructions h3 {
+            color: #ad1457;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            list-style-position: inside;
+            margin-left: 10px;
+        }
+        
+        .instructions li {
+            margin-bottom: 5px;
+        }
+        
+        footer {
+            margin-top: 20px;
+            color: #c2185b;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🐷 Хрюкатель 3000 🐷</h1>
+        
+        <div class="image-container">
+            <img src="https://i.postimg.cc/yksNzZxD/photo-2024-09-07-21-24-36.jpg" id="bgImage" alt="Милое животное">
+            <div id="pigNose" title="Нажми на меня!">ХРЮ!</div>
+        </div>
+        
+        <div class="controls">
+            <button id="activateSound">Активировать звук</button>
+            <button id="testSound">Проверить звук</button>
+            <div id="status">Звук отключен. Нажмите "Активировать звук"</div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Если звук не работает:</h3>
+            <ul>
+                <li>Нажмите кнопку "Активировать звук"</li>
+                <li>Проверьте, не отключен ли звук в браузере</li>
+                <li>Убедитесь, что колонки/наушники подключены и включены</li>
+                <li>Попробуйте нажать "Проверить звук"</li>
+            </ul>
+        </div>
+    </div>
+    
+    <footer>Нажми на нос животного, чтобы услышать забавное хрюканье! 🐽</footer>
+
+    <!-- Аудио -->
+    <audio id="oinkSound" preload="auto">
+        <source src="https://www.soundjay.com/animal/pig-oink-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        // Элементы страницы
+        const nose = document.getElementById('pigNose');
+        const oink = document.getElementById('oinkSound');
+        const activateBtn = document.getElementById('activateSound');
+        const testBtn = document.getElementById('testSound');
+        const statusDiv = document.getElementById('status');
+        
+        let soundEnabled = false;
+        
+        // Функция для воспроизведения звука
+        function playOink() {
+            if (!soundEnabled) {
+                statusDiv.textContent = "Сначала активируйте звук!";
+                statusDiv.style.background = "#ffcdd2";
+                return;
+            }
+            
+            try {
+                oink.currentTime = 0;
+                oink.play()
+                    .then(() => {
+                        statusDiv.textContent = "Хрюкаем! 🐷";
+                        statusDiv.style.background = "#c8e6c9";
+                        
+                        // Анимация носа при хрюканье
+                        nose.style.backgroundColor = "rgba(255, 20, 147, 0.8)";
+                        setTimeout(() => {
+                            nose.style.backgroundColor = "rgba(255, 105, 180, 0.5)";
+                        }, 300);
+                    })
+                    .catch(e => {
+                        statusDiv.textContent = "Ошибка воспроизведения: " + e.message;
+                        statusDiv.style.background = "#ffcdd2";
+                    });
+            } catch (error) {
+                statusDiv.textContent = "Ошибка: " + error.message;
+                statusDiv.style.background = "#ffcdd2";
+            }
+        }
+        
+        // Активация звука
+        activateBtn.addEventListener('click', function() {
+            // Проигрываем очень короткое молчание чтобы "активировать" аудио
+            const silentSound = new Audio("data:audio/wav;base64,UklGRnoAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoAAAC");
+            silentSound.play().then(() => {
+                soundEnabled = true;
+                statusDiv.textContent = "Звук активирован! Теперь нажимайте на нос!";
+                statusDiv.style.background = "#c8e6c9";
+                
+                // Прячем кнопку активации
+                activateBtn.style.display = 'none';
+            }).catch(e => {
+                statusDiv.textContent = "Не удалось активировать звук: " + e.message;
+                statusDiv.style.background = "#ffcdd2";
+            });
+        });
+        
+        // Проверка звука
+        testBtn.addEventListener('click', function() {
+            if (soundEnabled) {
+                playOink();
+            } else {
+                statusDiv.textContent = "Сначала активируйте звук!";
+                statusDiv.style.background = "#ffcdd2";
+            }
+        });
+        
+        // Клик по носу
+        nose.addEventListener('click', playOink);
+        
+        // Подсказка при загрузке
+        window.addEventListener('load', function() {
+            statusDiv.textContent = "Нажмите 'Активировать звук', затем нажимайте на нос!";
+        });
+    </script>
+</body>
+</html>
